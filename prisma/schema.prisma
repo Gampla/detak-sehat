@@ -15,7 +15,7 @@ model User {
   password  String   // hash bcrypt
   role      String   @default("USER") // "USER" | "ADMIN"
   age       Int?
-  school    String?
+  whatsapp    String?
   isActive  Boolean  @default(true)   // untuk menonaktifkan user
   createdAt DateTime @default(now())
 

@@ -22,7 +22,7 @@ export default async function ProgresPage({ searchParams }: { searchParams: SP }
       </div>
 
       <form className="grid gap-3 rounded-besar bg-white p-4 md:grid-cols-5" role="search">
-        <label className="md:col-span-2"><span className="mb-1 block font-bold">Cari</span><input name="q" defaultValue={q} placeholder="Nama, email, atau sekolah" className="input !min-h-[3rem]" /></label>
+        <label className="md:col-span-2"><span className="mb-1 block font-bold">Cari</span><input name="q" defaultValue={q} placeholder="Nama, email, atau nomor WhatsApp" className="input !min-h-[3rem]" /></label>
         <label><span className="mb-1 block font-bold">Selesai dari</span><input type="date" name="dari" defaultValue={dari} className="input !min-h-[3rem]" /></label>
         <label><span className="mb-1 block font-bold">Sampai</span><input type="date" name="sampai" defaultValue={sampai} className="input !min-h-[3rem]" /></label>
         <label><span className="mb-1 block font-bold">Urutkan</span>
@@ -51,7 +51,7 @@ export default async function ProgresPage({ searchParams }: { searchParams: SP }
             <tbody>
               {view.map((r) => (
                 <tr key={r.id} className="border-t border-langit-soft">
-                  <td className="px-4 py-3"><b>{r.name}</b><br /><span className="text-sm opacity-70">{r.email}</span></td>
+                  <td className="px-4 py-3"><b>{r.name}</b><br /><span className="text-sm opacity-70">{r.email}</span>{r.whatsapp && <><br /><span className="text-sm opacity-70">+{r.whatsapp}</span></>}</td>
                   {r.tgl.map((t, i) => <td key={i} className="px-4 py-3">{t ? <span className="rounded-full bg-mint-soft px-3 py-1 font-bold">✔ {tglPendek(t)}</span> : <span className="opacity-40">belum</span>}</td>)}
                   <td className="px-4 py-3 font-bold">{r.n}/{AKTIVITAS.length}</td>
                   <td className="px-4 py-3">{tglPendek(r.terakhir)}</td>

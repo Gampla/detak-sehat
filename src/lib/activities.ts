@@ -1,11 +1,11 @@
 // Daftar 4 aktivitas (berurutan). Aktivitas berikutnya terbuka setelah aktivitas sebelumnya selesai.
-export const PRETEST_URL = "https://bit.ly/Pre-TestPencegahanHipertensi";
+export const PRETEST_URL = "https://bit.ly/Pre-testPencegahanHipertensiKarangTarunaMKU2026";
 // Isi dengan link posttest (mis. Google Form) jika sudah ada; kalau kosong, tombolnya tidak tampil.
-export const POSTTEST_1_URL = "https://bit.ly/PosttestHariPertamaMAN1Surakarta";
+export const POSTTEST_1_URL = "https://bit.ly/Post-TestH-0KarangTarunaMKU2026";
 export const VIDEO_ID = "kHY8paJcJo4"; // video YouTube di halaman pertama kartu materi
 
-export const KUESIONER_7_URL = "https://bit.ly/KusionerHariKe-7";
-export const KUESIONER_14_URL = "https://bit.ly/KusionerHarike-14";
+export const KUESIONER_7_URL = "https://bit.ly/Post-TestH-7KarangTaarunaMKU";
+export const KUESIONER_14_URL = "https://bit.ly/Post-TestH-14KarangTarunaMKU";
 
 // Aktivitas berurutan. Aktivitas 2-4 punya Kartu Materi + satu formulir (formUrl).
 export const ACTIVITIES = [

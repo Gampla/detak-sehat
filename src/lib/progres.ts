@@ -28,7 +28,7 @@ export async function getProgres(f: Filter) {
 
   const where: Prisma.UserWhereInput = {
     role: "USER",
-    ...(q ? { OR: [{ name: { contains: q } }, { email: { contains: q } }, { school: { contains: q } }] } : {}),
+    ...(q ? { OR: [{ name: { contains: q } }, { email: { contains: q } }, { whatsapp: { contains: q } }, ...(/^0\d+$/.test(q) ? [{ whatsapp: { contains: "62" + q.slice(1) } }] : [])] } : {}),
     // Filter tanggal: peserta yang menyelesaikan minimal satu aktivitas pada rentang tersebut
     ...(from || to ? { activities: { some: { activityKey: { in: [...keys] }, completedAt: { ...(from ? { gte: from } : {}), ...(to ? { lte: to } : {}) } } } } : {}),
   };
@@ -41,7 +41,7 @@ export async function getProgres(f: Filter) {
     const m = new Map(u.activities.map((a) => [a.activityKey, a.completedAt]));
     const tgl = AKTIVITAS.map((a) => m.get(a.key) ?? null);
     const done = tgl.filter((x): x is Date => !!x);
-    return { id: u.id, name: u.name, email: u.email, school: u.school, daftar: u.createdAt, tgl, n: done.length,
+    return { id: u.id, name: u.name, email: u.email, whatsapp: u.whatsapp, daftar: u.createdAt, tgl, n: done.length,
       terakhir: done.length ? new Date(Math.max(...done.map((d) => d.getTime()))) : null };
   });
 

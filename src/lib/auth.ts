@@ -11,7 +11,7 @@ export async function getCurrentUser() {
   if (!session) return null;
   const user = await prisma.user.findUnique({
     where: { id: session.sub },
-    select: { id: true, name: true, email: true, role: true, age: true, school: true, isActive: true },
+    select: { id: true, name: true, email: true, role: true, age: true, whatsapp: true, isActive: true },
   });
   return user && user.isActive ? user : null;
 }

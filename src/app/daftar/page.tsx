@@ -7,15 +7,15 @@ import toast from "react-hot-toast";
 import AuthShell from "@/components/AuthShell";
 import { registerSchema } from "@/lib/schemas";
 
-type Form = { name: string; email: string; password: string; confirmPassword: string; age?: string; school?: string };
+type Form = { name: string; email: string; password: string; confirmPassword: string; age?: string; whatsapp: string };
 
 const fields: { name: keyof Form; label: string; type: string; placeholder?: string; auto?: string }[] = [
   { name: "name", label: "Nama lengkap", type: "text", placeholder: "Budi Santoso", auto: "name" },
   { name: "email", label: "Email", type: "email", placeholder: "budi@email.com", auto: "email" },
+  { name: "whatsapp", label: "Nomor WhatsApp aktif", type: "tel", placeholder: "081234567890", auto: "tel" },
   { name: "password", label: "Kata sandi (8 karakter+, ada huruf & angka)", type: "password", auto: "new-password" },
   { name: "confirmPassword", label: "Ulangi kata sandi", type: "password", auto: "new-password" },
   { name: "age", label: "Usia (boleh dikosongkan)", type: "number", placeholder: "10" },
-  { name: "school", label: "Sekolah (boleh dikosongkan)", type: "text", placeholder: "SD Negeri 1" },
 ];
 
 export default function DaftarPage() {
@@ -25,7 +25,7 @@ export default function DaftarPage() {
 
   async function onSubmit(values: Form) {
     const res = await fetch("/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({})); // tahan jika server membalas bukan JSON
     if (!res.ok) return toast.error(data.error ?? "Ups, ada masalah. Coba lagi ya!");
     toast.success("Selamat datang di DetakSehat! 🎉");
     router.push(data.redirectTo);
